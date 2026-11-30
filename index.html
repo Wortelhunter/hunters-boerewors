@@ -256,6 +256,7 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
 var CONFIG = {
   monzoUser: "juliusdejager",            // your monzo.me username, for example "jane" for monzo.me/jane
   whatsappNumber: "447776452457",       // optional, international digits only, for example 447700900123
+  orderEndpoint: "",       // optional: your Formspree form address, e.g. https://formspree.io/f/abcdwxyz. Emails you each order when the buyer taps Pay
   closingText: "",          // optional, for example "Orders close Sunday 6pm"
   pricePerKg: { thin: 10, thick: 10 },
   cheeseExtraPerKg: 2.0,
@@ -350,6 +351,16 @@ $("add").addEventListener("click", function () {
 $("pay").addEventListener("click", function (e) {
   if ($("pay").getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
   $("after").classList.add("show");
+  if (CONFIG.orderEndpoint) {
+    try {
+      var body = new URLSearchParams({
+        _subject: "New order: " + ($("who").value.trim() || "(no name)") + " " + gbp(orderTotal()),
+        name: $("who").value.trim(), order: summary(), total: gbp(orderTotal()),
+        mobile: $("mob").value.trim(), email: $("mail").value.trim(), _replyto: $("mail").value.trim()
+      });
+      fetch(CONFIG.orderEndpoint, { method: "POST", body: body, headers: { "Accept": "application/json" }, keepalive: true }).catch(function () {});
+    } catch (err) {}
+  }
 });
 $("wa").addEventListener("click", function (e) { if ($("wa").getAttribute("aria-disabled") === "true") e.preventDefault(); });
 
