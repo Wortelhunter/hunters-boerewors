@@ -203,7 +203,7 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
     <div class="total"><span>Total</span><span id="total">£0.00</span></div>
 
     <div class="actions">
-      <a class="primary" id="pay" href="#" target="_blank" rel="noopener" aria-disabled="true">Pay by bank link</a>
+      <a class="primary" id="pay" href="#" target="_blank" rel="noopener" aria-disabled="true">Pay now by bank link</a>
       <a class="ghost" id="wa" href="#" target="_blank" rel="noopener" hidden>Send my order on WhatsApp</a>
     </div>
     <div class="step" id="after">After you pay, send your order on WhatsApp so it gets counted. You will get a confirmation once your payment arrives.</div>
@@ -324,10 +324,10 @@ function render() {
   var pay = $("pay"), note = $("paynote");
   var configured = CONFIG.monzoUser.trim().length > 0;
   if (ready && configured) {
-    pay.href = monzoLink(); pay.setAttribute("aria-disabled", "false"); pay.textContent = "Pay " + gbp(orderTotal()) + " by bank link";
+    pay.href = monzoLink(); pay.setAttribute("aria-disabled", "false"); pay.textContent = "Pay " + gbp(orderTotal()) + " now by bank link";
     note.textContent = "Opens a secure payment page with the amount filled in.";
   } else {
-    pay.removeAttribute("href"); pay.setAttribute("aria-disabled", "true"); pay.textContent = "Pay by bank link";
+    pay.removeAttribute("href"); pay.setAttribute("aria-disabled", "true"); pay.textContent = "Pay now by bank link";
     note.textContent = !configured ? "The payment link is not switched on yet. Ask the organiser." : (!has ? "Add some wors to enable payment." : "Enter your name to enable payment.");
   }
   var wa = $("wa");
