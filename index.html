@@ -124,6 +124,20 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
 .track img { height: 230px; width: auto; border-radius: 3px; border: 1px solid var(--line); flex: none; user-select: none; -webkit-user-drag: none; }
 .roll:hover .track, .roll:active .track { animation-play-state: paused; }
 @keyframes rollright { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.pack { border-top-color: var(--hot); }
+.pack-tag { font: 700 .8rem var(--font-display); letter-spacing: .16em; text-transform: uppercase; color: var(--hot); margin: 0 0 6px; }
+.pack h2 { margin-bottom: 10px; }
+.pack-what { margin: 0 0 14px; }
+.pack-row { display: flex; gap: 12px; align-items: center; }
+.pack-price { font: 800 2rem/1 var(--font-display); font-variant-numeric: tabular-nums; flex: none; }
+.pack-btn { flex: 1; }
+.story p { margin: 0 0 10px; }
+.story .sig { font-family: var(--font-display); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ember); margin: 4px 0 0; }
+.reviews { margin: 24px 0 8px; }
+.revlist { display: grid; gap: 10px; }
+.rev { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--hot); border-radius: 3px; padding: 14px 16px; margin: 0; }
+.rev p { margin: 0 0 6px; }
+.rev cite { font-style: normal; color: var(--muted); font-size: .88rem; }
 @media (prefers-reduced-motion: reduce) { .roll { overflow-x: auto; } .track { animation: none; } .track .dup { display: none; } }
 </style>
 
@@ -184,6 +198,13 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
     <button type="button" class="primary" id="add">Add to my order</button>
   </section>
 
+  <section class="card pack" aria-labelledby="packh">
+    <p class="pack-tag">Made for the braai</p>
+    <h2 id="packh">The Braai Pack</h2>
+    <p class="pack-what"><b>2 kg thick original + 1 kg thick cheese wors</b><br>With the fat you picked above. Enough for a proper braai for 8 to 10.</p>
+    <div class="pack-row"><span class="pack-price" id="packprice">£32.00</span><button type="button" class="ghost pack-btn" id="addpack">Add the Braai Pack</button></div>
+  </section>
+
   <section class="card" aria-labelledby="mine">
     <h2 id="mine">Your order</h2>
     <div class="field">
@@ -209,6 +230,18 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
     <div class="step" id="after">After you pay, send your order on WhatsApp so it gets counted. You will get a confirmation once your payment arrives.</div>
     <p class="toast" id="toast" role="status"></p>
     <p class="note" id="paynote"></p>
+  </section>
+
+  <section class="card story" aria-labelledby="storyh">
+    <h2 id="storyh">Our story</h2>
+    <p>Boerewors the way we grew up eating it in South Africa. This is my Ouma's traditional recipe: good beef, the right amount of fat, roasted coriander, cloves and nutmeg, stuffed into natural casing.</p>
+    <p>I make every batch by hand in small runs here in Redhill, Surrey. No fillers, no rusk and nothing with gluten in it. Just proper wors for the pan or the braai, the way Ouma made it.</p>
+    <p class="sig">Julius, Hunters Boerewors</p>
+  </section>
+
+  <section class="reviews" id="reviews" aria-labelledby="revh" hidden>
+    <h2 id="revh">What customers say</h2>
+    <div class="revlist" id="revlist"></div>
   </section>
 
   <section class="rollwrap" aria-label="Customer photos">
@@ -262,7 +295,10 @@ var CONFIG = {
   pricePerKg: { thin: 10, thick: 10 },
   cheeseExtraPerKg: 2.0,
   glutenFreeExtraPerKg: 0,
-  minKg: 0.5, maxKg: 20, stepKg: 0.5
+  minKg: 0.5, maxKg: 20, stepKg: 0.5,
+  // Customer reviews: only real quotes, with the customer's OK. The section stays hidden while this is empty.
+  // Example: { text: "Best wors I've had in the UK.", name: "Migs, Redhill" }
+  reviews: []
 };
 
 var $ = function (id) { return document.getElementById(id); };
@@ -351,6 +387,24 @@ $("add").addEventListener("click", function () {
   $("toast").textContent = "Added to your order.";
   save(); render();
 });
+$("addpack").addEventListener("click", function () {
+  var fat = document.querySelector("input[name=fat]:checked").value;
+  state.lines.push({ kg: 2, casing: "thick", flavour: "original", fat: fat, gf: false });
+  state.lines.push({ kg: 1, casing: "thick", flavour: "cheese", fat: fat, gf: false });
+  $("toast").textContent = "Braai Pack added to your order.";
+  save(); render();
+  $("mine").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+$("packprice").textContent = gbp(2 * CONFIG.pricePerKg.thick + 1 * (CONFIG.pricePerKg.thick + CONFIG.cheeseExtraPerKg));
+if (CONFIG.reviews.length) {
+  CONFIG.reviews.forEach(function (r) {
+    var f = document.createElement("figure"); f.className = "rev";
+    var p = document.createElement("p"); p.textContent = "“" + r.text + "”";
+    var c = document.createElement("cite"); c.textContent = r.name;
+    f.appendChild(p); f.appendChild(c); $("revlist").appendChild(f);
+  });
+  $("reviews").hidden = false;
+}
 ["who", "mob", "mail"].forEach(function (id) { $(id).addEventListener("input", function () { save(); render(); }); });
 $("pay").addEventListener("click", function (e) {
   if ($("pay").getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
