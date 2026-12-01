@@ -131,6 +131,12 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
 .pack-row { display: flex; gap: 12px; align-items: center; }
 .pack-price { font: 800 2rem/1 var(--font-display); font-variant-numeric: tabular-nums; flex: none; }
 .pack-btn { flex: 1; }
+.soon { border-top-color: var(--hot); }
+.soon h2 { margin-bottom: 12px; }
+.soon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.soon-item { border: 1px dashed var(--line); border-radius: 3px; padding: 12px 14px; background: var(--bg); }
+.soon-item b { display: block; font: 800 1.25rem var(--font-display); text-transform: uppercase; letter-spacing: .03em; margin-bottom: 4px; }
+.soon-item span { color: var(--muted); font-size: .9rem; }
 .story p { margin: 0 0 10px; }
 .story .sig { font-family: var(--font-display); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ember); margin: 4px 0 0; }
 .reviews { margin: 24px 0 8px; }
@@ -230,6 +236,16 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
     <div class="step" id="after">After you pay, send your order on WhatsApp so it gets counted. You will get a confirmation once your payment arrives.</div>
     <p class="toast" id="toast" role="status"></p>
     <p class="note" id="paynote"></p>
+  </section>
+
+  <section class="card soon" aria-labelledby="soonh">
+    <p class="pack-tag">Coming soon</p>
+    <h2 id="soonh">Droëwors &amp; biltong</h2>
+    <div class="soon-grid">
+      <div class="soon-item"><b>Droëwors</b><span>Dried boerewors sticks, made with the same spices as Ouma's wors. The perfect snack.</span></div>
+      <div class="soon-item"><b>Biltong slabs</b><span>Air-dried beef, cut and spiced the South African way. Slice it as thick or thin as you like.</span></div>
+    </div>
+    <a class="ghost" id="soonwa" href="#" target="_blank" rel="noopener">Tell me when it's ready</a>
   </section>
 
   <section class="card story" aria-labelledby="storyh">
@@ -446,6 +462,7 @@ $("f-cheese").nextElementSibling.querySelector("small").textContent = "With dice
 if (CONFIG.closingText) $("closing").textContent = CONFIG.closingText + ". Pick your kilos, then pay by bank link.";
 $("pricemain").textContent = "Boerewors " + gbp(CONFIG.pricePerKg.thin) + "/kg";
 $("pricecheese").textContent = CONFIG.cheeseExtraPerKg > 0 ? "Cheese wors +" + gbp(CONFIG.cheeseExtraPerKg) + "/kg" : "Cheese wors, same price";
+if (CONFIG.whatsappNumber) $("soonwa").href = "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent("Hi! Please let me know when your droëwors and biltong are ready."); else $("soonwa").hidden = true;
 if (CONFIG.whatsappNumber) $("contact").href = "https://wa.me/" + CONFIG.whatsappNumber; else $("contactline").hidden = true;
 
 (function coil() {
