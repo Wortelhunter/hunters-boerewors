@@ -188,15 +188,15 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
     <h2 id="mine">Your order</h2>
     <div class="field">
       <label for="who">Your name</label>
-      <input type="text" id="who" autocomplete="name" placeholder="So the organiser can tick you off">
+      <input type="text" id="who" autocomplete="name" required aria-required="true" placeholder="So we can tick you off">
     </div>
     <div class="field">
-      <label for="mob">Mobile number (optional)</label>
-      <input type="text" id="mob" inputmode="tel" autocomplete="tel" placeholder="So we can confirm your order">
+      <label for="mob">Mobile number</label>
+      <input type="text" id="mob" inputmode="tel" autocomplete="tel" required aria-required="true" placeholder="So we can contact you about your order">
     </div>
     <div class="field">
-      <label for="mail">Email (optional)</label>
-      <input type="text" id="mail" inputmode="email" autocomplete="email" placeholder="For your order confirmation">
+      <label for="mail">Email</label>
+      <input type="text" id="mail" inputmode="email" autocomplete="email" required aria-required="true" placeholder="For your order confirmation">
     </div>
     <p class="empty" id="empty">Nothing added yet.</p>
     <ul class="lines" id="lines"></ul>
@@ -321,7 +321,10 @@ function render() {
   $("empty").hidden = state.lines.length > 0;
   $("total").textContent = gbp(orderTotal());
 
-  var hasName = $("who").value.trim().length > 0, has = state.lines.length > 0, ready = hasName && has;
+  var hasName = $("who").value.trim().length > 0, has = state.lines.length > 0;
+  var mobDigits = $("mob").value.replace(/\D/g, "").length, hasMob = mobDigits >= 10 && mobDigits <= 15;
+  var hasMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("mail").value.trim());
+  var ready = hasName && hasMob && hasMail && has;
   var pay = $("pay"), note = $("paynote");
   var configured = CONFIG.monzoUser.trim().length > 0;
   if (ready && configured) {
@@ -329,7 +332,7 @@ function render() {
     note.textContent = "Opens a secure payment page with the amount filled in.";
   } else {
     pay.removeAttribute("href"); pay.setAttribute("aria-disabled", "true"); pay.textContent = "Pay now by bank link";
-    note.textContent = !configured ? "The payment link is not switched on yet. Ask the organiser." : (!has ? "Add some wors to enable payment." : "Enter your name to enable payment.");
+    note.textContent = !configured ? "The payment link is not switched on yet. Ask the organiser." : (!has ? "Add some wors to enable payment." : !hasName ? "Enter your name to enable payment." : !hasMob ? "Enter a valid mobile number to enable payment." : "Enter a valid email address to enable payment.");
   }
   var wa = $("wa");
   if (CONFIG.whatsappNumber) { wa.hidden = false; wa.href = ready ? "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(summary()) : "#"; wa.setAttribute("aria-disabled", String(!ready)); }
