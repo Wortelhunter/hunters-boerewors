@@ -257,6 +257,7 @@ var CONFIG = {
   monzoUser: "juliusdejager",            // your monzo.me username, for example "jane" for monzo.me/jane
   whatsappNumber: "447776452457",       // optional, international digits only, for example 447700900123
   orderEndpoint: "",       // optional: your Formspree form address, e.g. https://formspree.io/f/abcdwxyz. Emails you each order when the buyer taps Pay
+  web3formsKey: "",       // optional: your Web3Forms access key. Emails you each order when the buyer taps Pay
   closingText: "",          // optional, for example "Orders close Sunday 6pm"
   pricePerKg: { thin: 10, thick: 10 },
   cheeseExtraPerKg: 2.0,
@@ -351,6 +352,26 @@ $("add").addEventListener("click", function () {
 $("pay").addEventListener("click", function (e) {
   if ($("pay").getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
   $("after").classList.add("show");
+  if (CONFIG.web3formsKey) {
+    try {
+      var who = $("who").value.trim() || "(no name)";
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          access_key: CONFIG.web3formsKey,
+          subject: "New order: " + who + " " + gbp(orderTotal()),
+          from_name: "Hunters Boerewors page",
+          name: who,
+          email: $("mail").value.trim() || undefined,
+          mobile: $("mob").value.trim(),
+          total: gbp(orderTotal()),
+          message: summary()
+        }),
+        keepalive: true
+      }).catch(function () {});
+    } catch (err) {}
+  }
   if (CONFIG.orderEndpoint) {
     try {
       var body = new URLSearchParams({
