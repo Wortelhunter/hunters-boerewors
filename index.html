@@ -148,7 +148,7 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
     <p class="kicker"><svg id="coil" viewBox="0 0 64 64" role="img" aria-label="Coiled boerewors"></svg>Home-made &middot; Gluten free &middot; By the kilo</p>
     <h1>Hunters<span>Boerewors</span></h1>
     <p class="tag">Proper wors. Made by hunters.</p>
-    <p class="sub" id="closing">Ouma&rsquo;s traditional recipe, made by hand in small batches in Redhill.</p>
+    <p class="sub" id="closing">The classic taste of boerewors, just made better.</p>
     <img class="hero-img" src="img/smoke.jpg" width="498" height="616" alt="A coil of boerewors on the braai, smoking, being turned with tongs">
     <div class="strip"><span id="pricemain">Boerewors &pound;10/kg</span><span class="alt" id="pricecheese">Cheese wors +&pound;2/kg</span></div>
     <ul class="facts">
@@ -471,7 +471,7 @@ $("pay").addEventListener("click", function (e) {
 $("wa").addEventListener("click", function (e) { if ($("wa").getAttribute("aria-disabled") === "true") e.preventDefault(); });
 
 $("f-cheese").nextElementSibling.querySelector("small").textContent = "With diced cheese" + (CONFIG.cheeseExtraPerKg > 0 ? " (+" + gbp(CONFIG.cheeseExtraPerKg) + "/kg)" : "");
-if (CONFIG.closingText) $("closing").textContent = CONFIG.closingText + ". Ouma’s traditional recipe, made by hand in Redhill.";
+if (CONFIG.closingText) $("closing").textContent = CONFIG.closingText + ". The classic taste of boerewors, just made better.";
 $("pricemain").textContent = "Boerewors " + gbp(CONFIG.pricePerKg.thin) + "/kg";
 $("pricecheese").textContent = CONFIG.cheeseExtraPerKg > 0 ? "Cheese wors +" + gbp(CONFIG.cheeseExtraPerKg) + "/kg" : "Cheese wors, same price";
 if (CONFIG.whatsappNumber) $("soonwa").href = "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent("Hi! Please let me know when your droëwors and biltong are ready."); else $("soonwa").hidden = true;
