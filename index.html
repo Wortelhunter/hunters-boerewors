@@ -141,98 +141,54 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
 .rev { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--hot); border-radius: 3px; padding: 14px 16px; margin: 0; }
 .rev p { margin: 0 0 6px; }
 .rev cite { font-style: normal; color: var(--muted); font-size: .88rem; }
+.want-btn { font-size: 1.6rem; padding: 18px; }
+dialog#wantdlg { border: 0; border-radius: 6px; padding: 0; max-width: 420px; width: calc(100% - 32px); background: var(--surface); color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+dialog#wantdlg::backdrop { background: rgba(10,8,6,.6); }
+#wantform { padding: 26px 22px 20px; position: relative; }
+#wantform h3 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .03em; font-size: 1.6rem; line-height: 1.1; margin: 0 28px 10px 0; color: var(--ember); }
+#wantform p { margin: 0 0 14px; }
+#wantmail { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 12px; margin-bottom: 12px; }
+.dlg-x { position: absolute; top: 10px; right: 12px; background: none; border: 0; font-size: 1.8rem; line-height: 1; color: var(--muted); cursor: pointer; }
+.dlg-msg { min-height: 1.2em; font-weight: 600; margin: 12px 0 0 !important; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
 
 <div class="wrap">
   <header class="hero">
-    <p class="kicker"><svg id="coil" viewBox="0 0 64 64" role="img" aria-label="Coiled boerewors"></svg>Home-made &middot; Gluten free &middot; By the kilo</p>
+    <p class="kicker"><svg id="coil" viewBox="0 0 64 64" role="img" aria-label="Coiled boerewors"></svg>Home-made &middot; Gluten free &middot; Made together</p>
     <h1>Hunters<span>Boerewors</span></h1>
     <p class="tag">Proper wors. Made by hunters.</p>
     <p class="sub" id="closing">The classic taste of boerewors, just made better.</p>
     <img class="hero-img" src="img/smoke.jpg" width="498" height="616" alt="A coil of boerewors on the braai, smoking, being turned with tongs">
-    <div class="strip"><span id="pricemain">Boerewors &pound;10/kg</span><span class="alt" id="pricecheese">Cheese wors +&pound;2/kg</span></div>
+    <div class="strip"><span>&pound;25 per person</span><span class="alt">2&ndash;3 kg of wors each</span></div>
     <ul class="facts">
-      <li><b>01</b><span><strong>Gluten free.</strong> <em>Every order, same price.</em></span></li>
-      <li><b>02</b><span><strong>30% fat.</strong> <em>Pork or lamb fat, your choice.</em></span></li>
-      <li><b>03</b><span><strong>Natural casing.</strong> <em>Thin for the pan, thick for the braai, or even the air fryer.</em></span></li>
-      <li><b>04</b><span><strong>Pay by bank link.</strong> <em>Order is sent to me on WhatsApp.</em></span></li>
+      <li><b>01</b><span><strong>Gluten free.</strong> <em>Every batch.</em></span></li>
+      <li><b>02</b><span><strong>30% fat.</strong> <em>Coarse beef with pork or lamb fat.</em></span></li>
+      <li><b>03</b><span><strong>Natural casing.</strong> <em>Made by hand. Great on the braai, in the pan or the air fryer.</em></span></li>
+      <li><b>04</b><span><strong>One button.</strong> <em>Tap &ldquo;I want Wors&rdquo; and you&rsquo;re in.</em></span></li>
     </ul>
   </header>
 
-  <section class="card" aria-labelledby="build">
-    <h2 id="build">Build your order</h2>
-
-    <div class="field">
-      <span class="lbl" id="kglbl">Quantity (kilos)</span>
-      <div class="stepper" role="group" aria-labelledby="kglbl">
-        <button type="button" id="kgminus" aria-label="Half a kilo less">−</button>
-        <output id="kgout" aria-live="polite">1 kg</output>
-        <button type="button" id="kgplus" aria-label="Half a kilo more">+</button>
-      </div>
-    </div>
-
-    <div class="field">
-      <span class="lbl">Thin or thick</span>
-      <div class="seg" role="radiogroup" aria-label="Thin or thick">
-        <input type="radio" name="casing" id="c-thin" value="thin" checked><label for="c-thin">Thin<small>Natural casing, about 18&ndash;20 mm</small></label>
-        <input type="radio" name="casing" id="c-thick" value="thick"><label for="c-thick">Thick<small>Natural casing, about 24&ndash;26 mm</small></label>
-      </div>
-    </div>
-
-    <div class="field">
-      <span class="lbl">Flavour</span>
-      <div class="seg" role="radiogroup" aria-label="Flavour">
-        <input type="radio" name="flavour" id="f-orig" value="original" checked><label for="f-orig">Original boerewors<small>Ouma's traditional recipe</small></label>
-        <input type="radio" name="flavour" id="f-cheese" value="cheese"><label for="f-cheese">Cheese wors<small>With diced cheese</small></label>
-      </div>
-    </div>
-
-    <div class="field">
-      <span class="lbl">Fat</span>
-      <div class="seg" role="radiogroup" aria-label="Fat">
-        <input type="radio" name="fat" id="fat-pork" value="pork" checked><label for="fat-pork">Pork fat<small>Milder, the classic choice</small></label>
-        <input type="radio" name="fat" id="fat-lamb" value="lamb"><label for="fat-lamb">Lamb fat<small>Stronger, more traditional</small></label>
-      </div>
-    </div>
-
-    <p class="hint" style="margin:0 0 14px"><b>All our boerewors is gluten free.</b></p>
-
-    <button type="button" class="primary" id="add">Add to my order</button>
+  <section class="card want" aria-labelledby="wanth">
+    <h2 id="wanth">How it works</h2>
+    <p style="margin:0 0 10px">We make wors together, in batches. Tap the button and you&rsquo;re in.</p>
+    <p style="margin:0 0 10px">When everyone&rsquo;s ready, we make the batch. Each person pays <b>&pound;25</b> and gets an equal share: <b>2&ndash;3 kg of wors</b>, depending on the batch. Every penny goes on making the wors.</p>
+    <p class="hint" style="margin:0 0 16px">No payment now. We&rsquo;ll email you when the next batch is happening.</p>
+    <button type="button" class="primary want-btn" id="wantbtn">I want Wors</button>
   </section>
 
-  <section class="card pack" aria-labelledby="packh">
-    <p class="pack-tag">Made for the braai</p>
-    <h2 id="packh">The Braai Pack</h2>
-    <p class="pack-what"><b>2 kg thick original + 1 kg thick cheese wors</b><br>With the fat you picked above. Enough for a proper braai for 8 to 10.</p>
-    <div class="pack-row"><span class="pack-price" id="packprice">£32.00</span><button type="button" class="ghost pack-btn" id="addpack">Add the Braai Pack</button></div>
-  </section>
-
-  <section class="card" aria-labelledby="mine">
-    <h2 id="mine">Your order</h2>
-    <div class="field">
-      <label for="who">Your name</label>
-      <input type="text" id="who" autocomplete="name" required aria-required="true" placeholder="So we can tick you off">
-    </div>
-    <div class="field">
-      <label for="mob">Mobile number</label>
-      <input type="text" id="mob" inputmode="tel" autocomplete="tel" required aria-required="true" placeholder="So we can contact you about your order">
-    </div>
-    <div class="field">
-      <label for="mail">Email</label>
-      <input type="text" id="mail" inputmode="email" autocomplete="email" required aria-required="true" placeholder="For your order confirmation">
-    </div>
-    <p class="empty" id="empty">Nothing added yet.</p>
-    <ul class="lines" id="lines"></ul>
-    <div class="total"><span>Total</span><span id="total">£0.00</span></div>
-
-    <div class="actions">
-      <a class="primary" id="pay" href="#" target="_blank" rel="noopener" aria-disabled="true">Pay now by bank link</a>
-      <a class="ghost" id="wa" href="#" target="_blank" rel="noopener" hidden>Send my order on WhatsApp</a>
-    </div>
-    <div class="step" id="after">After you pay, send your order on WhatsApp so it gets counted. You will get a confirmation once your payment arrives.</div>
-    <p class="toast" id="toast" role="status"></p>
-    <p class="note" id="paynote"></p>
-  </section>
+  <dialog id="wantdlg" aria-labelledby="dlgh">
+    <form id="wantform" method="dialog" novalidate>
+      <button type="button" class="dlg-x" id="dlgclose" aria-label="Close">&times;</button>
+      <h3 id="dlgh">Roger that &ndash; you will get wors.</h3>
+      <p>Add your email to get notified when we get together and make the next batch.</p>
+      <label for="wantmail" class="sr">Email</label>
+      <input type="email" id="wantmail" name="email" autocomplete="email" required placeholder="you@example.com">
+      <input type="checkbox" name="botcheck" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" class="primary" id="wantsend">Notify me</button>
+      <p class="dlg-msg" id="wantmsg" role="status"></p>
+    </form>
+  </dialog>
 
   <section class="card soon" aria-labelledby="soonh">
     <p class="pack-tag">Coming soon</p>
@@ -284,10 +240,9 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
   <section class="card" aria-labelledby="ing">
     <h2 id="ing">What is in it</h2>
     <p style="margin:0 0 12px"><i>Coarse beef, roasted coriander, warm clove and nutmeg, in a natural casing that snaps on the braai.</i></p>
-    <p style="margin:0 0 10px"><b>Original:</b> beef, your choice of pork or lamb fat, salt, black pepper, cloves, nutmeg, roasted coriander, gluten free Worcestershire sauce and water, in a natural casing.</p>
-    <p style="margin:0 0 10px"><b>Cheese wors:</b> the same, plus diced cheese.</p>
-    <p style="margin:0 0 10px"><b>Fat content:</b> 30%, from the pork or lamb fat you choose.</p>
-    <p style="margin:0" class="hint"><b>Allergens:</b> cheese wors contains milk. <span style="font-size:.85em">All our boerewors is gluten free. We use gluten free Worcestershire sauce.</span></p>
+    <p style="margin:0 0 10px"><b>Ingredients:</b> beef, pork or lamb fat, salt, black pepper, cloves, nutmeg, roasted coriander, gluten free Worcestershire sauce and water, in a natural casing.</p>
+    <p style="margin:0 0 10px"><b>Fat content:</b> about 30%.</p>
+    <p style="margin:0" class="hint"><b>Allergens:</b> every pack is labelled with its full ingredients and allergens. <span style="font-size:.85em">All our boerewors is gluten free. We use gluten free Worcestershire sauce.</span></p>
   </section>
 
   <section class="card" aria-labelledby="cookh">
@@ -301,15 +256,13 @@ input[type=text] { width: 100%; font: inherit; color: var(--ink); background: va
   <section class="card" aria-labelledby="getit">
     <h2 id="getit">Collection, delivery &amp; storage</h2>
     <p style="margin:0 0 10px"><b>Collection &amp; local delivery:</b> Surrey, RH1 2EU area only. We&rsquo;ll message you with a time once your batch is made.</p>
-    <p style="margin:0 0 10px"><b>Further away?</b> We can arrange postage. <a id="postwa" href="#" target="_blank" rel="noopener" style="color:var(--ember)">Get in touch with Hunter</a> before you order.</p>
+    <p style="margin:0 0 10px"><b>Further away?</b> We can arrange postage. <a id="postwa" href="#" target="_blank" rel="noopener" style="color:var(--ember)">Get in touch with Hunter</a> when you sign up.</p>
     <p style="margin:0 0 10px"><b>Fridge:</b> keep at 0&ndash;5&deg;C and eat within 3 days of the made date on your label.</p>
     <p style="margin:0"><b>Freezer:</b> freeze on the day you get it and use within 3 months. Defrost in the fridge overnight and cook until hot all the way through.</p>
   </section>
 
   <section class="info">
-    <p>Thin wors cooks fast in the pan or air fryer. Thick suits the braai.</p>
     <p id="contactline">Questions, or want something different? <a id="contact" href="#" target="_blank" rel="noopener" style="color:var(--ember)">Get in touch on WhatsApp</a>.</p>
-    <p>Cheese wors contains milk.</p>
   </section>
 </div>
 
@@ -339,100 +292,46 @@ var CONFIG = {
 };
 
 var $ = function (id) { return document.getElementById(id); };
-var state = { kg: 1, lines: [] };
-var gbp = function (n) { return "£" + n.toFixed(2); };
-var kgText = function (n) { return (Math.round(n * 10) / 10) + " kg"; };
 
-function perKg(l) {
-  return CONFIG.pricePerKg[l.casing] + (l.flavour === "cheese" ? CONFIG.cheeseExtraPerKg : 0) + (l.gf ? CONFIG.glutenFreeExtraPerKg : 0);
-}
-function linePrice(l) { return Math.round(l.kg * perKg(l) * 100) / 100; }
-function orderTotal() { return Math.round(state.lines.reduce(function (s, l) { return s + linePrice(l); }, 0) * 100) / 100; }
-function describe(l) {
-  return [l.casing === "thin" ? "Thin" : "Thick", l.flavour === "cheese" ? "Cheese wors" : "Original",
-    l.gf ? "Gluten free" : null, (l.fat === "lamb" ? "Lamb" : "Pork") + " fat"].filter(Boolean).join(" · ");
-}
-function summary() {
-  var name = $("who").value.trim();
-  var rows = state.lines.map(function (l) { return "- " + kgText(l.kg) + ": " + describe(l) + " (" + gbp(linePrice(l)) + ")"; });
-  var mob = $("mob").value.trim(), mail = $("mail").value.trim();
-  var contact = (mob ? "\nMobile: " + mob : "") + (mail ? "\nEmail: " + mail : "");
-  return "Wors order for " + (name || "(name)") + "\n" + rows.join("\n") + "\nTotal: " + gbp(orderTotal()) + contact;
-}
-function monzoLink() {
-  var name = $("who").value.trim();
-  return "https://monzo.me/" + encodeURIComponent(CONFIG.monzoUser) + "/" + orderTotal().toFixed(2) + "?d=" + encodeURIComponent("Wors " + name);
-}
-
-function save() { try { localStorage.setItem("wors-order", JSON.stringify({ lines: state.lines, who: $("who").value, mob: $("mob").value, mail: $("mail").value })); } catch (e) {} }
-function load() {
-  try {
-    var d = JSON.parse(localStorage.getItem("wors-order") || "null");
-    if (d && Array.isArray(d.lines)) { state.lines = d.lines.filter(function (l) { return l && l.kg > 0 && CONFIG.pricePerKg[l.casing]; }); $("who").value = d.who || ""; $("mob").value = d.mob || ""; $("mail").value = d.mail || ""; }
-  } catch (e) {}
-}
-
-function render() {
-  $("kgout").textContent = kgText(state.kg);
-  $("kgminus").disabled = state.kg <= CONFIG.minKg;
-  $("kgplus").disabled = state.kg >= CONFIG.maxKg;
-  var ul = $("lines"); ul.textContent = "";
-  state.lines.forEach(function (l, i) {
-    var li = document.createElement("li");
-    var what = document.createElement("div"); what.className = "what";
-    var b = document.createElement("b"); b.textContent = kgText(l.kg);
-    var s = document.createElement("span"); s.textContent = describe(l);
-    what.appendChild(b); what.appendChild(s);
-    var right = document.createElement("div"); right.className = "right";
-    var p = document.createElement("div"); p.className = "price"; p.textContent = gbp(linePrice(l));
-    var rm = document.createElement("button"); rm.type = "button"; rm.className = "rm"; rm.textContent = "Remove";
-    rm.setAttribute("aria-label", "Remove " + kgText(l.kg) + " " + describe(l));
-    rm.addEventListener("click", function () { state.lines.splice(i, 1); save(); render(); });
-    right.appendChild(p); right.appendChild(rm);
-    li.appendChild(what); li.appendChild(right); ul.appendChild(li);
-  });
-  $("empty").hidden = state.lines.length > 0;
-  $("total").textContent = gbp(orderTotal());
-
-  var hasName = $("who").value.trim().length > 0, has = state.lines.length > 0;
-  var mobDigits = $("mob").value.replace(/\D/g, "").length, hasMob = mobDigits >= 10 && mobDigits <= 15;
-  var hasMail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($("mail").value.trim());
-  var ready = hasName && hasMob && hasMail && has;
-  var pay = $("pay"), note = $("paynote");
-  var configured = CONFIG.monzoUser.trim().length > 0;
-  if (ready && configured) {
-    pay.href = monzoLink(); pay.setAttribute("aria-disabled", "false"); pay.textContent = "Pay " + gbp(orderTotal()) + " now by bank link";
-    note.textContent = "Opens a secure payment page with the amount filled in.";
-  } else {
-    pay.removeAttribute("href"); pay.setAttribute("aria-disabled", "true"); pay.textContent = "Pay now by bank link";
-    note.textContent = !configured ? "The payment link is not switched on yet. Ask the organiser." : (!has ? "Add some wors to enable payment." : !hasName ? "Enter your name to enable payment." : !hasMob ? "Enter a valid mobile number to enable payment." : "Enter a valid email address to enable payment.");
+(function wantWors() {
+  var dlg = $("wantdlg"), form = $("wantform"), mail = $("wantmail"), msg = $("wantmsg"), send = $("wantsend");
+  function open() {
+    msg.textContent = ""; send.disabled = false; send.hidden = false; mail.hidden = false;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+    setTimeout(function () { mail.focus(); }, 50);
   }
-  var wa = $("wa");
-  if (CONFIG.whatsappNumber) { wa.hidden = false; wa.href = ready ? "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(summary()) : "#"; wa.setAttribute("aria-disabled", String(!ready)); }
-}
-
-$("kgminus").addEventListener("click", function () { state.kg = Math.max(CONFIG.minKg, Math.round((state.kg - CONFIG.stepKg) * 10) / 10); render(); });
-$("kgplus").addEventListener("click", function () { state.kg = Math.min(CONFIG.maxKg, Math.round((state.kg + CONFIG.stepKg) * 10) / 10); render(); });
-$("add").addEventListener("click", function () {
-  state.lines.push({
-    kg: state.kg,
-    casing: document.querySelector("input[name=casing]:checked").value,
-    flavour: document.querySelector("input[name=flavour]:checked").value,
-    fat: document.querySelector("input[name=fat]:checked").value,
-    gf: false
+  function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
+  $("wantbtn").addEventListener("click", open);
+  $("dlgclose").addEventListener("click", close);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) close(); });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = mail.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "Please enter a valid email address."; mail.focus(); return; }
+    if (form.botcheck.checked) return;
+    send.disabled = true; msg.textContent = "Sending...";
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        access_key: CONFIG.web3formsKey,
+        subject: "Wors sign-up: " + email,
+        from_name: "Hunters Boerewors page",
+        email: email,
+        message: email + " tapped I want Wors."
+      })
+    }).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.success) {
+        msg.textContent = "You're in! We'll email you when the next batch is happening.";
+        send.hidden = true; mail.hidden = true;
+      } else { throw new Error("fail"); }
+    }).catch(function () {
+      send.disabled = false;
+      msg.textContent = "That didn't go through. Please try again, or message us on WhatsApp.";
+    });
   });
-  $("toast").textContent = "Added to your order.";
-  save(); render();
-});
-$("addpack").addEventListener("click", function () {
-  var fat = document.querySelector("input[name=fat]:checked").value;
-  state.lines.push({ kg: 2, casing: "thick", flavour: "original", fat: fat, gf: false });
-  state.lines.push({ kg: 1, casing: "thick", flavour: "cheese", fat: fat, gf: false });
-  $("toast").textContent = "Braai Pack added to your order.";
-  save(); render();
-  $("mine").scrollIntoView({ behavior: "smooth", block: "start" });
-});
-$("packprice").textContent = gbp(2 * CONFIG.pricePerKg.thick + 1 * (CONFIG.pricePerKg.thick + CONFIG.cheeseExtraPerKg));
+})();
+
 if (CONFIG.reviews.length) {
   CONFIG.reviews.forEach(function (r) {
     var f = document.createElement("figure"); f.className = "rev";
@@ -442,47 +341,7 @@ if (CONFIG.reviews.length) {
   });
   $("reviews").hidden = false;
 }
-["who", "mob", "mail"].forEach(function (id) { $(id).addEventListener("input", function () { save(); render(); }); });
-$("pay").addEventListener("click", function (e) {
-  if ($("pay").getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
-  $("after").classList.add("show");
-  if (CONFIG.web3formsKey) {
-    try {
-      var who = $("who").value.trim() || "(no name)";
-      fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          access_key: CONFIG.web3formsKey,
-          subject: "New order: " + who + " " + gbp(orderTotal()),
-          from_name: "Hunters Boerewors page",
-          name: who,
-          email: $("mail").value.trim() || undefined,
-          mobile: $("mob").value.trim(),
-          total: gbp(orderTotal()),
-          message: summary()
-        }),
-        keepalive: true
-      }).catch(function () {});
-    } catch (err) {}
-  }
-  if (CONFIG.orderEndpoint) {
-    try {
-      var body = new URLSearchParams({
-        _subject: "New order: " + ($("who").value.trim() || "(no name)") + " " + gbp(orderTotal()),
-        name: $("who").value.trim(), order: summary(), total: gbp(orderTotal()),
-        mobile: $("mob").value.trim(), email: $("mail").value.trim(), _replyto: $("mail").value.trim()
-      });
-      fetch(CONFIG.orderEndpoint, { method: "POST", body: body, headers: { "Accept": "application/json" }, keepalive: true }).catch(function () {});
-    } catch (err) {}
-  }
-});
-$("wa").addEventListener("click", function (e) { if ($("wa").getAttribute("aria-disabled") === "true") e.preventDefault(); });
-
-$("f-cheese").nextElementSibling.querySelector("small").textContent = "With diced cheese" + (CONFIG.cheeseExtraPerKg > 0 ? " (+" + gbp(CONFIG.cheeseExtraPerKg) + "/kg)" : "");
 if (CONFIG.closingText) $("closing").textContent = CONFIG.closingText + ". The classic taste of boerewors, just made better.";
-$("pricemain").textContent = "Boerewors " + gbp(CONFIG.pricePerKg.thin) + "/kg";
-$("pricecheese").textContent = CONFIG.cheeseExtraPerKg > 0 ? "Cheese wors +" + gbp(CONFIG.cheeseExtraPerKg) + "/kg" : "Cheese wors, same price";
 if (CONFIG.whatsappNumber) $("soonwa").href = "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent("Hi! Please let me know when your droëwors and biltong are ready."); else $("soonwa").hidden = true;
 if (CONFIG.whatsappNumber) $("contact").href = "https://wa.me/" + CONFIG.whatsappNumber; else $("contactline").hidden = true;
 $("postwa").href = CONFIG.whatsappNumber ? "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent("Hi Hunter, could you post some boerewors to me? My postcode is: ") : "mailto:hunterboerewors@gmail.com?subject=" + encodeURIComponent("Postage enquiry");
@@ -499,7 +358,6 @@ $("postwa").href = CONFIG.whatsappNumber ? "https://wa.me/" + CONFIG.whatsappNum
   $("coil").appendChild(p);
 })();
 
-load(); render();
 </script>
 </body>
 </html>
